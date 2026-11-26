@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Portfólio de Vítor Alves — Junior Data Engineer e estudante de Análise e Desenvolvimento de Sistemas. Projetos de Engenharia de Dados, Ciência de Dados, Automação e Software.">
+  <meta name="author" content="Vítor Alves">
+  <meta name="theme-color" content="#0B0D10">
+  <title>VitorAlvs • Dados, Automação &amp; Analytics</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preload" as="image" href="assets/images/avatar-dark.png">
+  <link rel="preload" as="image" href="assets/images/avatar-light.png">
+
+  <!-- Anti-FOUC: resolve theme synchronously before first paint -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('vitoralvs-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      } catch (_) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var metaScheme = document.querySelector('meta[name="color-scheme"]');
+      if (metaScheme) metaScheme.setAttribute('content', theme);
+      var metaColor = document.querySelector('meta[name="theme-color"]');
+      if (metaColor) metaColor.setAttribute('content', theme === 'light' ? '#F4F4F5' : '#0B0D10');
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Modular Zero-Build Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a href="#about" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <!-- Sticky Header: hidden at scrollY === 0, revealed via IntersectionObserver -->
+  <header id="site-header" class="site-header" aria-hidden="true" inert>
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" data-scroll-top>
+        <span id="header-brand-name">VitorAlvs</span>
+        <span class="brand-sep" aria-hidden="true">•</span>
+        <span id="header-brand-tag" class="brand-tag">Data</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Principal">
+        <ul id="header-nav-list" class="header-nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#skills" class="nav-link">Skills &amp; Certs</a></li>
+          <li><a href="#hero" class="nav-link" data-scroll-top data-scrollspy-ignore>Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Ativar modo claro"
+        aria-pressed="false"
+      >
+        <!-- Sun icon: shown in Dark Mode (action: go to light) -->
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <!-- Moon icon: shown in Light Mode (action: go to dark) -->
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 0: Full-viewport Business Card Hero (100svh) -->
+    <section id="hero" class="hero-section" aria-label="Cartão de visitas">
+      <div id="hero-card-mount" class="hero-card-mount"></div>
+
+      <a href="#about" class="scroll-indicator" id="hero-scroll-cta">
+        <svg class="scroll-indicator__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v15"></path>
+          <path d="m6 13 6 6 6-6"></path>
+        </svg>
+        <span class="scroll-indicator__text" lang="en">scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- Section 1: 01 / ABOUT ME + 02 / EDUCATION & ROADMAP -->
+    <section id="about" class="content-section section-about-edu" tabindex="-1">
+      <div class="container">
+        <div class="split-grid">
+          <div id="about-mount" class="about-column"></div>
+          <div id="education" class="education-column" tabindex="-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 03 / EXPERIENCE -->
+    <section id="experience" class="content-section section-experience" tabindex="-1">
+      <div class="container" id="experience-mount"></div>
+    </section>
+
+    <!-- Section 3: 04 / SELECTED PROJECTS -->
+    <section id="projects" class="content-section section-projects" tabindex="-1">
+      <div class="container" id="projects-mount"></div>
+    </section>
+
+    <!-- Section 4: 05 / SKILLS + 06 / CERTIFICATIONS & COURSES -->
+    <section id="skills" class="content-section section-skills-courses" tabindex="-1">
+      <div class="container">
+        <div class="split-grid split-grid--skills">
+          <div id="skills-mount" class="skills-column"></div>
+          <div id="courses-mount" class="courses-column"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer / Contact -->
+  <footer id="contact" class="site-footer" tabindex="-1">
+    <div class="container footer-inner" id="footer-mount"></div>
+  </footer>
+
+  <script type="module" src="js/render.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/interactions.js"></script>
+</body>
+</html>

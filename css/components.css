@@ -1,0 +1,1100 @@
+/* ==========================================================================
+   Components — Business Card, Timeline, Projects Rail, Tags, Courses & Footer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hero Business Card (Proportion ~1.75:1 Desktop, Stacked Mobile)
+   -------------------------------------------------------------------------- */
+.business-card {
+  position: relative;
+  width: min(100%, 790px);
+  max-width: 100%;
+  aspect-ratio: 1.75 / 1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  padding: 10px;
+  display: flex;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Inner subtle 1px hairline border mimicking tactile printed card */
+.business-card__frame {
+  width: 100%;
+  border: 1px solid var(--card-inner-border);
+  border-radius: 10px;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) 1px minmax(0, 0.98fr);
+  gap: clamp(1.15rem, 2.5vw, 2.15rem);
+  align-items: stretch;
+}
+
+.business-card__divider {
+  width: 1px;
+  background-color: var(--border-subtle);
+  align-self: stretch;
+  margin-block: 0.25rem;
+}
+
+/* Left Column: Unified Avatar Illustration + Topographic Backdrop + Identity */
+.card-identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.card-avatar-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding-top: 0.15rem;
+}
+
+.card-avatar-topo {
+  position: absolute;
+  inset: 16% -4% 8% -4%;
+  width: 108%;
+  height: 74%;
+  color: var(--accent-topo);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-avatar-figure {
+  position: relative;
+  z-index: 1;
+  width: min(100%, clamp(210px, 26vw, 274px));
+  aspect-ratio: 720 / 571;
+  margin: 0;
+  display: block;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Theme-switched avatar images (zero flicker, identical dimensions) */
+.avatar-img--light {
+  display: none;
+}
+
+[data-theme="light"] .avatar-img--dark {
+  display: none;
+}
+
+[data-theme="light"] .avatar-img--light {
+  display: block;
+}
+
+.card-identity__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.card-name {
+  font-size: clamp(1.85rem, 3.1vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+
+.card-role {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.card-subrole {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+/* Right Column: Contact Links + Topo/QR Block + Location Footer */
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.card-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.45rem;
+}
+
+.card-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 450;
+  color: var(--text-primary);
+  min-height: 30px;
+  transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  word-break: break-word;
+}
+
+.card-link-item:hover {
+  color: var(--accent-status);
+}
+
+.card-link-item:hover .card-link-icon {
+  color: var(--accent-status);
+}
+
+.card-link-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.card-lower {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.card-visual-strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-topo-panel {
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  color: var(--accent-topo);
+}
+
+.card-topo-panel svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-qr-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--qr-bg);
+  color: var(--qr-fg);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.card-qr-link:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.card-qr-svg {
+  width: 100%;
+  height: 100%;
+  shape-rendering: crispEdges;
+}
+
+.card-footer-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.69rem;
+  color: var(--text-tertiary);
+}
+
+.card-footer-strip > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-footer-domain {
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* Scroll Indicator at Bottom of Hero */
+.scroll-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--text-tertiary);
+  transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.scroll-indicator:hover {
+  color: var(--text-primary);
+}
+
+.scroll-indicator__arrow {
+  animation: scroll-bob 2.4s ease-in-out infinite;
+}
+
+.scroll-indicator__text {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+}
+
+@keyframes scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Responsive Hero Business Card */
+@media (max-width: 740px) {
+  .business-card {
+    aspect-ratio: auto;
+    min-height: auto;
+    max-width: 440px;
+  }
+
+  .business-card__frame {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    padding: 1.35rem;
+  }
+
+  .business-card__divider {
+    width: 100%;
+    height: 1px;
+    margin-block: 0;
+  }
+
+  .card-avatar-stage {
+    min-height: auto;
+    padding-top: 0.25rem;
+  }
+
+  .card-avatar-figure {
+    width: min(100%, 256px);
+  }
+
+  .card-identity__text {
+    text-align: left;
+  }
+
+  .card-footer-strip {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. About Me Column & Monospace Tags
+   -------------------------------------------------------------------------- */
+.about-heading {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 1.85rem;
+}
+
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  max-width: 52ch;
+}
+
+.about-paragraphs p {
+  font-size: var(--text-base);
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--tag-text);
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: var(--radius-xs);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.tag:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.section-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  min-height: 32px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.section-next-link:hover {
+  color: var(--text-primary);
+}
+
+.section-next-link__arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.section-next-link:hover .section-next-link__arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Education & Roadmap Vertical Timeline
+   -------------------------------------------------------------------------- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 1.15rem;
+  padding-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Rail Column (Node + Vertical Connector Line) */
+.timeline-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Connecting segment descending to next item */
+.timeline-item:not(:last-child) .timeline-rail::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background-color: var(--border-subtle);
+}
+
+/* Future item has a dashed vertical line descending to current item */
+.timeline-item--future .timeline-rail::after {
+  background: none;
+  border-left: 1px dashed var(--border-strong);
+  width: 0;
+  top: 26px;
+}
+
+.timeline-node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+
+/* Future Node: Dashed Circle with '?' */
+.timeline-item--future .timeline-node {
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-page);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+/* Current Node: Solid Core with Subtle Halo */
+.timeline-item--current .timeline-node {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  background-color: var(--text-primary);
+  box-shadow: 0 0 0 5px var(--node-halo);
+}
+
+/* Past Milestone Node */
+.timeline-item--past .timeline-node {
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  background-color: var(--border-strong);
+}
+
+/* Timeline Text Content */
+.timeline-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.timeline-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.timeline-status__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-status);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.timeline-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.timeline-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.timeline-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.timeline-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-tertiary);
+  margin-top: 0.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   3.5. Experience — Horizontal Scroll-Snap Rail (2 Cards Desktop, 1 Mobile)
+   -------------------------------------------------------------------------- */
+.experience-rail {
+  --exp-gap: 1.5rem;
+  display: flex;
+  gap: var(--exp-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-block: 0.25rem 1.35rem;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .experience-rail {
+    scrollbar-width: auto;
+  }
+
+  .experience-rail::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .experience-rail::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--radius-pill);
+  }
+
+  .experience-rail::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-pill);
+  }
+}
+
+.experience-card {
+  flex: 0 0 calc((100% - var(--exp-gap)) / 2);
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.45rem, 2.6vw, 2rem);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow-sm);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.experience-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.experience-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-status);
+  margin-bottom: 1.1rem;
+}
+
+.experience-card__status--past {
+  color: var(--text-tertiary);
+}
+
+.experience-card__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-status);
+  flex-shrink: 0;
+}
+
+.experience-card__role {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.experience-card__org {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.experience-card__period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  margin-bottom: 1.25rem;
+}
+
+.experience-card__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.65rem;
+}
+
+.experience-card__bullets li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.experience-card__bullets li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text-tertiary);
+}
+
+.experience-card__tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+}
+
+.experience-card__tags .tag {
+  padding: 0.26rem 0.62rem;
+  font-size: 0.73rem;
+}
+
+@media (max-width: 1023px) {
+  .experience-rail {
+    --exp-gap: 1.1rem;
+  }
+
+  .experience-card {
+    flex: 0 0 88%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Selected Projects — Header, Controls & Horizontal Scroll-Snap Rail
+   -------------------------------------------------------------------------- */
+.projects-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.projects-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.projects-counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-nav-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rail-btn {
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.rail-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface-elevated);
+}
+
+.rail-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* Horizontal Scrollable Rail with Standard Scrollbar + Legacy WebKit Fallback */
+.projects-rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-block: 0.25rem 1.35rem;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+
+  /* Modern standard scrollbar properties (never transition scrollbar-color) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Legacy fallback only when standard scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  .projects-rail {
+    scrollbar-width: auto;
+  }
+
+  .projects-rail::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .projects-rail::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--radius-pill);
+  }
+
+  .projects-rail::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-pill);
+  }
+}
+
+.project-card {
+  flex: 0 0 clamp(265px, 25.5vw, 294px);
+  min-height: 360px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 1.45rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow-sm);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.project-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.project-card__index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.project-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-status);
+}
+
+.project-card__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-status);
+}
+
+.project-card__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.project-card__desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 1.35rem;
+}
+
+.project-card__tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.project-card__tags .tag {
+  padding: 0.24rem 0.56rem;
+  font-size: 0.72rem;
+}
+
+.project-card__footer {
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-height: 28px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.project-card__link:hover {
+  color: var(--text-primary);
+}
+
+.project-card__link-arrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.project-card__link:hover .project-card__link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Fixed Automatic Placeholder Card ("Em breve...") */
+.project-card--placeholder {
+  background-color: transparent;
+  border: 1px dashed var(--border-strong);
+  box-shadow: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.project-card--placeholder:hover {
+  transform: none;
+  border-color: var(--text-tertiary);
+}
+
+.placeholder-plus {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font-size: 1.25rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.placeholder-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.placeholder-subtitle {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  max-width: 19ch;
+}
+
+@media (max-width: 480px) {
+  .project-card {
+    flex: 0 0 min(82vw, 290px);
+    min-height: 340px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Skills & Editorial Certifications/Courses List
+   -------------------------------------------------------------------------- */
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+  margin-top: 2.25rem;
+}
+
+.skill-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 0.8rem;
+}
+
+.courses-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.course-item:last-child {
+  border-bottom: none;
+}
+
+.course-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem 0.65rem;
+  margin-inline: -0.65rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.course-link:hover {
+  background-color: var(--hover-surface);
+}
+
+.course-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.course-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.course-provider {
+  font-size: 0.84rem;
+  color: var(--text-tertiary);
+}
+
+.course-meta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.course-link:hover .course-meta {
+  color: var(--text-primary);
+}
+
+.course-arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.course-link:hover .course-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Minimalist Footer Elements
+   -------------------------------------------------------------------------- */
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  min-height: 28px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+}

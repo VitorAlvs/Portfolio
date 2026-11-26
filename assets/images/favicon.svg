@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VA Monogram">
+  <rect width="64" height="64" rx="14" fill="#0B0D10"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#242933" stroke-width="1.5"/>
+  <path d="M13 21 L22.5 45 L32 21" fill="none" stroke="#F4F5F7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33.5 45 L43 21 L52.5 45" fill="none" stroke="#F4F5F7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="37" y1="37" x2="49" y2="37" stroke="#4D9CFF" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
