@@ -96,7 +96,7 @@ export const PORTFOLIO_DATA = {
       {
         type: 'past',
         title: 'UFABC',
-        period: '2023-2025',
+        period: '2023-Interrompido',
         subtitle: 'Bacharelado em Ciência e Tecnologia (BC&T)',
         description:
           'Fundamentos em computação, matemática aplicada e ciências exatas.'
